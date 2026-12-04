@@ -1,6 +1,6 @@
 {
   "name": "dsh-cn-weather",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DSH 插件：查询中国地区天气（基于 Open-Meteo，无需 API Key）",
   "type": "module",
   "main": "dist/index.js",
