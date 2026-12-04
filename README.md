@@ -43,7 +43,7 @@ dsh --profile <profile名> --dump-config
 ```bash
 pnpm install
 pnpm exec tsc --noEmit   # 类型检查
-node test/smoke.mjs      # 冒烟测试：真实调用 Open-Meteo，校验 schema 与错误路径
+pnpm test                # 冒烟测试：真实调用 Open-Meteo，校验 schema 与错误路径
 ```
 
 端到端（需要 DeepSeek API Key）：
@@ -52,6 +52,24 @@ node test/smoke.mjs      # 冒烟测试：真实调用 Open-Meteo，校验 schem
 export DEEPSEEK_API_KEY=sk-xxx
 dsh --profile weather-test "查一下杭州天气，简单总结"
 ```
+
+## 打包与发布
+
+```bash
+pnpm pack    # 打包前自动跑 prepack 类型检查关卡，产出 dsh-cn-weather-<版本>.tgz
+```
+
+- `prepack` 钩子 = `tsc --noEmit`：有类型错误时打包直接失败（发布关卡）
+- 发布到 npm（需要先 `npm login`）：
+
+  ```bash
+  npm publish        # 同样会先跑 prepack 检查
+  ```
+
+  发布后，任何 dsh 里都能用包名安装：`dsh plugin --profile <名> add dsh-cn-weather`
+
+- 发布到 GitHub：推送到仓库后，用仓库地址安装：`dsh plugin --profile <名> add github:<用户名>/dsh-cn-weather`
+- 改动发布新版本：更新 `package.json` 的 `version`，再 `pnpm pack` / `npm publish`
 
 ## 实现说明
 

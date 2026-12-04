@@ -12,6 +12,11 @@
   "engines": {
     "node": ">=22.19"
   },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "node test/smoke.mjs",
+    "prepack": "pnpm run build"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
