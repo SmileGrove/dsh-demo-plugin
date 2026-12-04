@@ -1,0 +1,28 @@
+{
+  "name": "dsh-cn-weather",
+  "version": "0.1.0",
+  "description": "DSH 插件：查询中国地区天气（基于 Open-Meteo，无需 API Key）",
+  "type": "module",
+  "main": "src/index.ts",
+  "files": [
+    "src/",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  }
+}

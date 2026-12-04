@@ -1,0 +1,11 @@
+# dsh-cn-weather 的 bundle patch：把天气插件挂载到 profile。
+# 通过 `dsh plugin --profile <name> add <本包路径或包名>` 安装后，
+# 本文件作为 bundle 层自动生效；config 可在 profile 的 cordis.patch.yml
+# 中按 id `cn-weather` 覆盖。
+
+- insert:
+    - id: cn-weather
+      name: dsh-cn-weather
+      config:
+        days: 3
+        timeout: 10000

@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+.pnpm/
+
+# 构建产物
+dist/
+build/
+
+# 日志
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 环境密钥
+.env
+.env.local
