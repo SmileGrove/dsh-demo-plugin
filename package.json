@@ -3,8 +3,10 @@
   "version": "0.1.0",
   "description": "DSH 插件：查询中国地区天气（基于 Open-Meteo，无需 API Key）",
   "type": "module",
-  "main": "src/index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "files": [
+    "dist/",
     "src/",
     "cordis.patch.yml",
     "README.md"
@@ -13,7 +15,8 @@
     "node": ">=22.19"
   },
   "scripts": {
-    "build": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "tsc -p tsconfig.json",
     "test": "node test/smoke.mjs",
     "prepack": "pnpm run build"
   },

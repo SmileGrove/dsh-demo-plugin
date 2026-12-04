@@ -42,8 +42,8 @@ dsh --profile <profile名> --dump-config
 
 ```bash
 pnpm install
-pnpm exec tsc --noEmit   # 类型检查
-pnpm test                # 冒烟测试：真实调用 Open-Meteo，校验 schema 与错误路径
+pnpm build   # 编译 src/ → dist/（main 指向 dist/index.js，发布产物）
+pnpm test    # 冒烟测试：测的是 dist 产物，真实调用 Open-Meteo，校验 schema 与错误路径
 ```
 
 端到端（需要 DeepSeek API Key）：
@@ -56,10 +56,11 @@ dsh --profile weather-test "查一下杭州天气，简单总结"
 ## 打包与发布
 
 ```bash
-pnpm pack    # 打包前自动跑 prepack 类型检查关卡，产出 dsh-cn-weather-<版本>.tgz
+pnpm pack    # 自动先跑 prepack（= pnpm build 编译 dist/），产出 dsh-cn-weather-<版本>.tgz
+pnpm clean   # 清理 dist/
 ```
 
-- `prepack` 钩子 = `tsc --noEmit`：有类型错误时打包直接失败（发布关卡）
+- `prepack` 钩子 = 编译 `dist/`：编译失败时打包直接失败（发布关卡）；tarball 含 `dist/`、`src/`、`cordis.patch.yml`、`README.md`
 - 发布到 npm（需要先 `npm login`）：
 
   ```bash

@@ -1,6 +1,7 @@
 // 冒烟测试：直接调用插件注册的工具 execute，跑通真实 API。
-// 用法：node test/smoke.mjs
-import { apply, name } from '../src/index.ts'
+// 测的是打包产物 dist/index.js（发布什么就测什么）。
+// 用法：先 pnpm run build，再 node test/smoke.mjs
+import { apply, name } from '../dist/index.js'
 
 const registered = []
 const ctx = {
